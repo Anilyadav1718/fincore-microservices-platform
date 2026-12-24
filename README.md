@@ -1,38 +1,39 @@
-# FinCore — Digital Lending Microservices Ecosystem
+# FinCore — Digital Lending & AI Microservices Platform
 
-FinCore is an independent, educational, production-style digital lending platform demonstrating enterprise microservices architecture, event-driven workflows, RAG-based AI customer support, and full-stack observability.
+FinCore is an independent, educational, production-style **Digital Lending & AI Platform** built with a modular microservices architecture, event-driven Kafka workflows, RAG-based AI customer support, and full-stack observability.
 
-> **Disclaimer**: All customer data, KYC checks, credit/risk scores, and financial transactions are 100% synthetic simulations. FinCore does not connect to real banking, Aadhaar, PAN, or payment rails.
+> **Disclaimer**: All customer identities, KYC checks, credit/risk scores, and financial transactions are **100% synthetic simulations**. FinCore never connects to real banking, payment, Aadhaar, PAN, or credit bureau systems.
 
-## Architecture Overview
+## Phase 2 Quick Start (Auth & Customer Services)
 
-FinCore consists of **11 independently deployable backend services/gateway**, a **Next.js + TypeScript + Tailwind CSS** frontend (Customer & Admin portals), and supporting infrastructure (**PostgreSQL**, **Redis**, **Apache Kafka**, **Qdrant**, **Prometheus**, **Grafana**).
+### Local Python Execution
+```powershell
+# Run Alembic migrations
+cd services/auth-service && ../../.venv/Scripts/alembic.exe upgrade head
+cd ../customer-service && ../../.venv/Scripts/alembic.exe upgrade head
 
-### Services
+# Run automated tests
+.venv/Scripts/pytest.exe services/auth-service/tests services/customer-service/tests tests/integration
+```
 
-| Service | Responsibility | Port | Database |
-| :--- | :--- | :---: | :--- |
-| **API Gateway** | Routing, JWT auth, rate limiting, correlation IDs | 8000 | Redis (rate limits) |
-| **Auth Service** | Registration, OTP simulation, JWT + refresh rotation, RBAC | 8001 | `fincore_auth` |
-| **Customer Service** | Customer profiles, preferences, account status | 8002 | `fincore_customer` |
-| **KYC Service** | Fictional identity validation & mock verification | 8003 | `fincore_kyc` |
-| **Loan Service** | Loan applications, lifecycle, repayment schedules | 8004 | `fincore_loan` |
-| **Eligibility Service** | Configurable rule engine for loan eligibility | 8005 | `fincore_eligibility` |
-| **Risk Service** | Simulated credit/risk scoring & explainable reasons | 8006 | `fincore_risk` |
-| **Payment Service** | Mock disbursements, repayments, idempotency | 8007 | `fincore_payment` |
-| **Notification Service** | Simulated SMS/Email/In-App notifications | 8008 | `fincore_notification` |
-| **AI Support Service** | RAG chatbot (Qdrant + configurable LLM), read-only APIs | 8009 | `fincore_ai_support` + Qdrant |
-| **Audit Service** | Immutable compliance & domain event audit log | 8010 | `fincore_audit` |
-
-## Documentation
-
-- [System Architecture & Diagrams](docs/architecture/system-architecture.md)
-- [ADR-001: Microservices & Database Ownership](docs/decisions/ADR-001-microservices-and-db-ownership.md)
-- [Implementation Checklist](docs/IMPLEMENTATION_CHECKLIST.md)
-
-## Quick Start (Target — Post Phase 9)
-
+### Docker Compose (PostgreSQL + Auth + Customer)
 ```bash
 cp .env.example .env
 docker compose up --build
 ```
+
+## Architecture & Phase Documentation
+
+1. [Project Overview](docs/PROJECT_OVERVIEW.md) — Purpose, scope, business capabilities, and requirements
+2. [System Architecture](docs/SYSTEM_ARCHITECTURE.md) — High-level architecture, communication, RAG, and deployment diagrams
+3. [Microservice Design](docs/MICROSERVICE_DESIGN.md) — Boundaries, APIs, events, dependencies, and failure modes for all 11 services
+4. [Database Design](docs/DATABASE_DESIGN.md) — Database-per-service ownership matrix and consistency model
+5. [Event-Driven Architecture](docs/EVENT_DRIVEN_ARCHITECTURE.md) — Kafka topics, domain event catalog, outbox, idempotency, and DLQs
+6. [Business Workflows](docs/BUSINESS_WORKFLOWS.md) — End-to-end sequence diagrams for Registration, KYC, Loans, Payments, and AI Support
+7. [Security Design](docs/SECURITY_DESIGN.md) — Auth, RBAC, service-to-service security, PII masking, and AI guardrails
+8. [Observability Design](docs/OBSERVABILITY_DESIGN.md) — Prometheus metrics, structured JSON logging, OpenTelemetry tracing, and resilience
+9. [Technology Decisions](docs/TECHNOLOGY_DECISIONS.md) — Stack evaluation, alternatives considered, and trade-offs
+10. [Implementation Roadmap](docs/IMPLEMENTATION_ROADMAP.md) — 10-phase delivery plan and acceptance criteria
+11. [Authentication Service (Phase 2)](docs/AUTHENTICATION_SERVICE.md)
+12. [Customer Service (Phase 2)](docs/CUSTOMER_SERVICE.md)
+13. [Phase 2 Implementation Guide](docs/PHASE_2_IMPLEMENTATION.md)
