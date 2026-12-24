@@ -43,6 +43,8 @@ flowchart TB
     AI --> Qdrant
 ```
 
+> Rendered diagram: [SVG](../diagrams/legacy-1-high-level-system-architecture.svg) | [PNG](../diagrams/legacy-1-high-level-system-architecture.png)
+
 ## 2. Microservices Responsibility Matrix
 
 | Service | Owns | Publishes Events | Consumes Events | Sync Dependencies |
@@ -77,6 +79,8 @@ flowchart LR
     AI --> Qdrant[("Qdrant: fincore_support_kb")]
     Audit --> DB10[("fincore_audit")]
 ```
+
+> Rendered diagram: [SVG](../diagrams/legacy-3-database-ownership-strategy.svg) | [PNG](../diagrams/legacy-3-database-ownership-strategy.png)
 
 - **Identifiers**: UUIDv4 primary keys for all entities.
 - **Transactional Outbox**: Services publishing critical domain events (`Auth`, `KYC`, `Loan`, `Payment`) write events to a local `outbox_events` table in the same ACID transaction as domain state changes, ensuring zero lost events.
@@ -125,6 +129,8 @@ sequenceDiagram
     Kafka->>Loan: Consume DISBURSEMENT_COMPLETED -> Mark ACTIVE
 ```
 
+> Rendered diagram: [SVG](../diagrams/legacy-5-loan-application-sequence-diagram.svg) | [PNG](../diagrams/legacy-5-loan-application-sequence-diagram.png)
+
 ## 6. AI Support RAG Architecture
 
 ```mermaid
@@ -140,6 +146,8 @@ flowchart LR
     Prompt --> LLM["Configurable LLM Provider"]
     LLM --> Resp["Answer + Source Citations"]
 ```
+
+> Rendered diagram: [SVG](../diagrams/legacy-6-ai-support-rag-architecture.svg) | [PNG](../diagrams/legacy-6-ai-support-rag-architecture.png)
 
 - **Strict Read-Only Boundary**: The AI Support Service only holds read-only service credentials and has zero endpoints or tools to approve loans, alter balances, or trigger payments.
 
